@@ -510,3 +510,38 @@ body, h1, h2, h3, p, dl, dd, figure, blockquote, ul, ol { margin: 0; }
   .js .nav__cta { margin: 0.5rem 0 0; text-align: center; }
 }
 
+
+/* Captures de projet : la 3ᵉ affiche « + » quand d'autres captures existent (galerie dans la fenêtre agrandie) */
+/* « Détails et plus » : bouton en fin de description du projet */
+.project__more { display: inline; padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+.project__more:hover { text-decoration-thickness: 2px; }
+
+/* Fenêtre « Détails et plus » : toutes les captures du projet */
+.gallery { width: min(1000px, 94vw); max-height: 90vh; padding: 1.25rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); }
+.gallery::backdrop { background: rgb(6 8 20 / 0.85); }
+.gallery__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.gallery__title { margin: 0; font-size: 1.25rem; }
+.gallery__close { padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.gallery__close:hover { border-color: var(--link); }
+.gallery__empty { color: var(--muted); }
+.gallery__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.gallery__item { display: block; width: 100%; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); cursor: zoom-in; }
+.gallery__item:hover { border-color: var(--link); }
+.gallery__img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+/* Galerie : flèches précédent / suivant */
+.lightbox__nav { position: fixed; top: 50%; translate: 0 -50%; width: 3rem; height: 3rem; border: 1px solid var(--line); border-radius: 50%; background: rgb(6 8 20 / 0.7); color: #fff; font: inherit; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+.lightbox__nav:hover { background: var(--c-systemes); border-color: var(--c-systemes); }
+.lightbox__nav[hidden] { display: none; }
+.lightbox__nav--prev { left: 1rem; }
+.lightbox__nav--next { right: 1rem; }
+
+/* Certifications : bouton « Voir le certificat » */
+.cert-button { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; padding: 0.45rem 0.9rem; border: 1px solid color-mix(in srgb, var(--link) 55%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--link) 10%, transparent); color: var(--link); font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: background 0.15s ease, border-color 0.15s ease; }
+.cert-button:hover { background: color-mix(in srgb, var(--link) 20%, transparent); border-color: var(--link); }
+.cert-button__icon { flex: none; }
+
+/* Fenêtre des 6 attestations RGPD */
+.gallery--certs { width: min(520px, 94vw); }
+.cert-list { display: grid; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+.cert-list .cert-button { display: flex; margin-top: 0; }
