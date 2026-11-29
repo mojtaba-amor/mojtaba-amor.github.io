@@ -47,6 +47,17 @@
     });
   }
 
+  /* ---------- « Accueil » et le nom : retour tout en haut de la page ---------- */
+  function initHomeLinks() {
+    qsa('a[href="#accueil"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        window.scrollTo({ top: 0 });
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      });
+    });
+  }
+
   /* ---------- Lien actif dans la navigation ---------- */
   function initActiveLink() {
     if (!('IntersectionObserver' in window)) return;
@@ -115,6 +126,110 @@
     });
   }
 
+  /* ---------- Captures supplémentaires (4 à 7) : trouvées seulement si l’image existe ---------- */
+  // Ouvre la fenêtre d’agrandissement (définie dans initLightbox).
+  let openLightbox = () => {};
+
+  // container .project__shots -> [{ src, alt }]
+  const extraShots = new WeakMap();
+
+  const probeImage = (url) => new Promise((resolve) => {
+    const probe = new Image();
+    probe.onload = () => resolve(probe.naturalWidth > 0);
+    probe.onerror = () => resolve(false);
+    probe.src = url;
+  });
+
+  async function initExtraShots() {
+    const containers = qsa('.project__shots[data-extra]');
+    await Promise.all(containers.map(async (container) => {
+      let list;
+      try { list = JSON.parse(container.dataset.extra ?? '[]'); } catch { return; }
+      if (!Array.isArray(list)) return;
+
+      // Sécurité : seuls des noms de fichier simples (lettres, chiffres, tirets) sont acceptés.
+      const valid = list.filter((item) => Array.isArray(item) && /^[a-z0-9-]+$/.test(String(item[0])));
+      const checked = await Promise.all(valid.map(async ([name, alt]) => ({
+        src: `images/${name}.png`, alt: String(alt), ok: await probeImage(`images/${name}.png`),
+      })));
+      const found = checked.filter((item) => item.ok).map(({ src, alt }) => ({ src, alt }));
+      if (!found.length) return;
+      extraShots.set(container, found);
+    }));
+  }
+
+  /* ---------- « Détails et plus » : toutes les captures d’un projet ---------- */
+  function initGallery() {
+    const dialog = qs('#gallery');
+    if (!(dialog instanceof HTMLDialogElement) || typeof dialog.showModal !== 'function') return;
+
+    const title = qs('.gallery__title', dialog);
+    const grid = qs('.gallery__grid', dialog);
+    const empty = qs('.gallery__empty', dialog);
+    const closeButton = qs('.gallery__close', dialog);
+    if (!title || !grid || !empty || !closeButton) return;
+
+    let opener = null;
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const trigger = event.target.closest('.project__more');
+      if (!trigger) return;
+      const project = trigger.closest('.project');
+      const container = project ? qs('.project__shots', project) : null;
+      const heading = project ? qs('.project__title', project) : null;
+      if (!container || !heading) return;
+
+      const items = [
+        ...qsa('.shot.is-loaded', container).map((node) => {
+          const img = qs('.shot__img', node);
+          return { src: img.currentSrc || img.src, alt: img.alt };
+        }),
+        ...(extraShots.get(container) ?? []),
+      ];
+
+      title.textContent = heading.textContent;
+      grid.replaceChildren();
+      empty.hidden = items.length > 0;
+      items.forEach((item, position) => {
+        const url = new URL(item.src, window.location.href);
+        if (url.origin !== window.location.origin) return;
+        const li = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'gallery__item';
+        button.setAttribute('aria-label', `Agrandir la capture : ${item.alt}`);
+        const img = document.createElement('img');
+        img.className = 'gallery__img';
+        img.src = url.href;
+        img.alt = item.alt;
+        img.loading = 'lazy';
+        button.append(img);
+        button.addEventListener('click', () => openLightbox(items, position, button));
+        li.append(button);
+        grid.append(li);
+      });
+      opener = trigger;
+      dialog.showModal();
+    });
+
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', () => { grid.replaceChildren(); if (opener) opener.focus(); });
+  }
+
+  /* ---------- Fenêtres de certificats (ex. les 6 attestations RGPD) ---------- */
+  function initCertDialogs() {
+    qsa('[data-opens]').forEach((trigger) => {
+      const dialog = document.getElementById(trigger.dataset.opens ?? '');
+      if (!(dialog instanceof HTMLDialogElement) || typeof dialog.showModal !== 'function') return;
+      trigger.addEventListener('click', () => dialog.showModal());
+      qs('.gallery__close', dialog)?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('close', () => trigger.focus());
+    });
+  }
+
   /* ---------- Filtres des projets ---------- */
   function initFilters() {
     const buttons = qsa('.filter');
@@ -151,33 +266,66 @@
     const image = qs('.lightbox__img', dialog);
     const caption = qs('.lightbox__caption', dialog);
     const closeButton = qs('.lightbox__close', dialog);
-    if (!image || !caption || !closeButton) return;
+    const prevButton = qs('.lightbox__nav--prev', dialog);
+    const nextButton = qs('.lightbox__nav--next', dialog);
+    if (!image || !caption || !closeButton || !prevButton || !nextButton) return;
 
     let opener = null;
+    let items = [];
+    let index = 0;
 
-    const open = (source, trigger) => {
+    const show = () => {
+      const item = items[index];
       // Sécurité : on n’affiche que des images servies par le site lui-même.
-      const url = new URL(source.currentSrc || source.src, window.location.href);
+      const url = new URL(item.src, window.location.href);
       if (url.origin !== window.location.origin) return;
       image.src = url.href;
-      image.alt = source.alt;
-      caption.textContent = source.alt;
+      image.alt = item.alt;
+      caption.textContent = items.length > 1 ? `${item.alt} (${index + 1}/${items.length})` : item.alt;
+      prevButton.hidden = nextButton.hidden = items.length < 2;
+    };
+
+    const step = (delta) => {
+      if (items.length < 2) return;
+      index = (index + delta + items.length) % items.length;
+      show();
+    };
+
+    openLightbox = (list, start, trigger) => {
+      if (!list.length) return;
+      items = list;
+      index = start;
       opener = trigger;
+      show();
       dialog.showModal();
     };
 
-    qsa('.shot').forEach((shot) => {
-      shot.addEventListener('click', () => {
-        const img = qs('.shot__img', shot);
-        if (img) open(img, shot);
+    // Délégation : un clic sur l’une des 3 captures l’agrandit.
+    document.addEventListener('click', (event) => {
+      if (!(event.target instanceof Element)) return;
+      const shot = event.target.closest('.shot.is-loaded');
+      if (!shot) return;
+      const container = shot.closest('.project__shots');
+      if (!container) return;
+      const own = qsa('.shot.is-loaded', container).map((node) => {
+        const img = qs('.shot__img', node);
+        return { node, src: img.currentSrc || img.src, alt: img.alt };
       });
+      openLightbox(own, own.findIndex((entry) => entry.node === shot), shot);
     });
 
+    prevButton.addEventListener('click', () => step(-1));
+    nextButton.addEventListener('click', () => step(1));
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') step(-1);
+      else if (event.key === 'ArrowRight') step(1);
+    });
     closeButton.addEventListener('click', () => dialog.close());
     // Un clic sur le fond sombre (l’élément <dialog> lui-même) ferme la fenêtre.
     dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => {
       image.removeAttribute('src');
+      items = [];
       if (opener) opener.focus();
     });
   }
@@ -200,8 +348,12 @@
 
   const start = () => {
     initMenu();
+    initHomeLinks();
     initActiveLink();
     initShots();
+    initExtraShots().catch(() => {});
+    initGallery();
+    initCertDialogs();
     initFilters();
     initLightbox();
     initYear();
