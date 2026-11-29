@@ -16,8 +16,8 @@
 <meta property="og:description" content="Projets systèmes, réseaux et cybersécurité. Alternance recherchée à partir de septembre 2027.">
 <meta property="og:url" content="https://mojtaba-amor.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=16">
-<script src="script.js?v=16" defer></script>
+<link rel="stylesheet" href="style.css?v=21">
+<script src="script.js?v=21" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Mojtaba Amor","url":"https://mojtaba-amor.github.io/","jobTitle":"Étudiant en Bachelor Administrateur Systèmes, Réseaux et Cybersécurité","knowsAbout":["Administration systèmes","Active Directory","Réseaux","Supervision","Cybersécurité"]}
 </script>
@@ -147,7 +147,7 @@
     <div class="wrap">
       <div class="section__head">
         <h2 class="section__title section__title--head"><span class="section__icon section__icon--securite" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Projets</h2>
-        <p class="section__lead">Dix réalisations en formation et en laboratoire. Cliquez sur une capture pour l’agrandir.</p>
+        <p class="section__lead">Dix réalisations en formation et en laboratoire. Cliquez sur une capture pour l’agrandir, ou sur « Détails et plus » pour voir toutes les captures d’un projet.</p>
       </div>
 
       <div class="filters" role="group" aria-label="Filtrer les projets par catégorie">
@@ -163,8 +163,8 @@
       <article class="project project--systemes" data-cat="systemes">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--systemes" aria-hidden="true"></span>Systèmes</li></ul>
         <h3 class="project__title">Active Directory et stratégies de groupe</h3>
-        <p class="project__text">Installation de Windows Server et déploiement d’un annuaire Active Directory : création des utilisateurs et des groupes, gestion des droits d’accès, application de GPO.</p>
-        <div class="project__shots">
+        <p class="project__text">Installation de Windows Server et déploiement d’un annuaire Active Directory : création des utilisateurs et des groupes, gestion des droits d’accès, application de GPO. <button type="button" class="project__more" aria-haspopup="dialog">Détails et plus</button></p>
+        <div class="project__shots" data-extra="[[&quot;ad-4&quot;, &quot;Active Directory, capture 4&quot;], [&quot;ad-5&quot;, &quot;Active Directory, capture 5&quot;], [&quot;ad-6&quot;, &quot;Active Directory, capture 6&quot;], [&quot;ad-7&quot;, &quot;Active Directory, capture 7&quot;]]">
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Active Directory, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/ad-1.png" alt="Active Directory, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Active Directory, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/ad-2.png" alt="Active Directory, capture 2" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Active Directory, capture 3"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/ad-3.png" alt="Active Directory, capture 3" loading="lazy" decoding="async"></button>
@@ -174,8 +174,8 @@
       <article class="project project--systemes" data-cat="systemes reseaux">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--systemes" aria-hidden="true"></span>Systèmes</li><li class="project__tag"><span class="dot dot--reseaux" aria-hidden="true"></span>Réseaux</li></ul>
         <h3 class="project__title">Services réseau et accès à distance</h3>
-        <p class="project__text">Configuration de l’adressage IP, du DNS, du DHCP et de l’accès à distance des serveurs, avec réplication des serveurs et des services.</p>
-        <div class="project__shots">
+        <p class="project__text">Configuration de l’adressage IP, du DNS, du DHCP et de l’accès à distance des serveurs, avec réplication des serveurs et des services. <button type="button" class="project__more" aria-haspopup="dialog">Détails et plus</button></p>
+        <div class="project__shots" data-extra="[[&quot;services-4&quot;, &quot;Services réseau, capture 4&quot;], [&quot;services-5&quot;, &quot;Services réseau, capture 5&quot;], [&quot;services-6&quot;, &quot;Services réseau, capture 6&quot;], [&quot;services-7&quot;, &quot;Services réseau, capture 7&quot;]]">
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Services réseau, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/services-1.png" alt="Services réseau, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Services réseau, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/services-2.png" alt="Services réseau, capture 2" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Services réseau, capture 3"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/services-3.png" alt="Services réseau, capture 3" loading="lazy" decoding="async"></button>
@@ -185,8 +185,8 @@
       <article class="project project--systemes" data-cat="systemes">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--systemes" aria-hidden="true"></span>Systèmes</li></ul>
         <h3 class="project__title">Gestion de parc informatique avec GLPI</h3>
-        <p class="project__text">Installation de GLPI pour l’inventaire du parc, le ticketing (incidents, support aux utilisateurs) et la gestion des utilisateurs.</p>
-        <div class="project__shots">
+        <p class="project__text">Installation de GLPI pour l’inventaire du parc, le ticketing (incidents, support aux utilisateurs) et la gestion des utilisateurs. <button type="button" class="project__more" aria-haspopup="dialog">Détails et plus</button></p>
+        <div class="project__shots" data-extra="[[&quot;glpi-4&quot;, &quot;GLPI, capture 4&quot;], [&quot;glpi-5&quot;, &quot;GLPI, capture 5&quot;], [&quot;glpi-6&quot;, &quot;GLPI, capture 6&quot;], [&quot;glpi-7&quot;, &quot;GLPI, capture 7&quot;]]">
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : GLPI, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/glpi-1.png" alt="GLPI, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : GLPI, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/glpi-2.png" alt="GLPI, capture 2" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : GLPI, capture 3"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/glpi-3.png" alt="GLPI, capture 3" loading="lazy" decoding="async"></button>
@@ -196,8 +196,8 @@
       <article class="project project--securite" data-cat="securite">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--securite" aria-hidden="true"></span>Supervision et sécurité</li></ul>
         <h3 class="project__title">Supervision avec Zabbix</h3>
-        <p class="project__text">Installation et configuration de Zabbix, ajout d’hôtes et suivi de leur état.</p>
-        <div class="project__shots">
+        <p class="project__text">Installation et configuration de Zabbix, ajout d’hôtes et suivi de leur état. <button type="button" class="project__more" aria-haspopup="dialog">Détails et plus</button></p>
+        <div class="project__shots" data-extra="[[&quot;zabbix-4&quot;, &quot;Zabbix, capture 4&quot;], [&quot;zabbix-5&quot;, &quot;Zabbix, capture 5&quot;], [&quot;zabbix-6&quot;, &quot;Zabbix, capture 6&quot;], [&quot;zabbix-7&quot;, &quot;Zabbix, capture 7&quot;]]">
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Zabbix, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/zabbix-1.png" alt="Zabbix, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Zabbix, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/zabbix-2.png" alt="Zabbix, capture 2" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Zabbix, capture 3"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/zabbix-3.png" alt="Zabbix, capture 3" loading="lazy" decoding="async"></button>
@@ -207,8 +207,8 @@
       <article class="project project--securite" data-cat="securite">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--securite" aria-hidden="true"></span>Supervision et sécurité</li></ul>
         <h3 class="project__title">Sécurité avec Wazuh et Nessus</h3>
-        <p class="project__text">Mise en place de Wazuh (SIEM) et analyse de vulnérabilités avec Nessus.</p>
-        <div class="project__shots">
+        <p class="project__text">Mise en place de Wazuh (SIEM) et analyse de vulnérabilités avec Nessus. <button type="button" class="project__more" aria-haspopup="dialog">Détails et plus</button></p>
+        <div class="project__shots" data-extra="[[&quot;wazuh-3&quot;, &quot;Wazuh, capture 3&quot;], [&quot;nessus-2&quot;, &quot;Nessus, capture 2&quot;], [&quot;wazuh-4&quot;, &quot;Wazuh, capture 4&quot;], [&quot;nessus-3&quot;, &quot;Nessus, capture 3&quot;]]">
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Wazuh, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/wazuh-1.png" alt="Wazuh, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Wazuh, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/wazuh-2.png" alt="Wazuh, capture 2" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Nessus, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/nessus-1.png" alt="Nessus, capture 1" loading="lazy" decoding="async"></button>
@@ -218,8 +218,8 @@
       <article class="project project--reseaux" data-cat="reseaux">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--reseaux" aria-hidden="true"></span>Réseaux</li></ul>
         <h3 class="project__title">Architecture réseau sous Cisco Packet Tracer</h3>
-        <p class="project__text">VLAN, routage inter-VLAN, OSPF, STP, ACL, redondance réseau et accès SSH.</p>
-        <div class="project__shots">
+        <p class="project__text">VLAN, routage inter-VLAN, OSPF, STP, ACL, redondance réseau et accès SSH. <button type="button" class="project__more" aria-haspopup="dialog">Détails et plus</button></p>
+        <div class="project__shots" data-extra="[[&quot;packet-tracer-4&quot;, &quot;Packet Tracer, capture 4&quot;], [&quot;packet-tracer-5&quot;, &quot;Packet Tracer, capture 5&quot;], [&quot;packet-tracer-6&quot;, &quot;Packet Tracer, capture 6&quot;], [&quot;packet-tracer-7&quot;, &quot;Packet Tracer, capture 7&quot;]]">
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Packet Tracer, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/packet-tracer-1.png" alt="Packet Tracer, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Packet Tracer, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/packet-tracer-2.png" alt="Packet Tracer, capture 2" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Packet Tracer, capture 3"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/packet-tracer-3.png" alt="Packet Tracer, capture 3" loading="lazy" decoding="async"></button>
@@ -229,8 +229,8 @@
       <article class="project project--reseaux" data-cat="reseaux securite">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--reseaux" aria-hidden="true"></span>Réseaux</li><li class="project__tag"><span class="dot dot--securite" aria-hidden="true"></span>Supervision et sécurité</li></ul>
         <h3 class="project__title">VPN OpenVPN</h3>
-        <p class="project__text">Mise en place d’un accès distant sécurisé avec chiffrement SSL/TLS.</p>
-        <div class="project__shots">
+        <p class="project__text">Mise en place d’un accès distant sécurisé avec chiffrement SSL/TLS. <button type="button" class="project__more" aria-haspopup="dialog">Détails et plus</button></p>
+        <div class="project__shots" data-extra="[[&quot;openvpn-4&quot;, &quot;OpenVPN, capture 4&quot;], [&quot;openvpn-5&quot;, &quot;OpenVPN, capture 5&quot;], [&quot;openvpn-6&quot;, &quot;OpenVPN, capture 6&quot;], [&quot;openvpn-7&quot;, &quot;OpenVPN, capture 7&quot;]]">
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : OpenVPN, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/openvpn-1.png" alt="OpenVPN, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : OpenVPN, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/openvpn-2.png" alt="OpenVPN, capture 2" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : OpenVPN, capture 3"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/openvpn-3.png" alt="OpenVPN, capture 3" loading="lazy" decoding="async"></button>
@@ -240,8 +240,8 @@
       <article class="project project--web" data-cat="web">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--web" aria-hidden="true"></span>Web</li></ul>
         <h3 class="project__title">Site web WordPress</h3>
-        <p class="project__text">Création d’un site avec WordPress et Elementor, avec des ajustements en HTML et CSS.</p>
-        <div class="project__shots">
+        <p class="project__text">Création d’un site avec WordPress et Elementor, avec des ajustements en HTML et CSS. <button type="button" class="project__more" aria-haspopup="dialog">Détails et plus</button></p>
+        <div class="project__shots" data-extra="[[&quot;wordpress-4&quot;, &quot;WordPress, capture 4&quot;], [&quot;wordpress-5&quot;, &quot;WordPress, capture 5&quot;], [&quot;wordpress-6&quot;, &quot;WordPress, capture 6&quot;], [&quot;wordpress-7&quot;, &quot;WordPress, capture 7&quot;]]">
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : WordPress, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/wordpress-1.png" alt="WordPress, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : WordPress, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/wordpress-2.png" alt="WordPress, capture 2" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : WordPress, capture 3"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/wordpress-3.png" alt="WordPress, capture 3" loading="lazy" decoding="async"></button>
@@ -251,8 +251,8 @@
       <article class="project project--web" data-cat="web">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--web" aria-hidden="true"></span>Web</li></ul>
         <h3 class="project__title">Page web HTML/CSS : MaSaveur</h3>
-        <p class="project__text">Page d’accueil d’un service de repas livrés, écrite à la main en HTML et CSS.</p>
-        <div class="project__shots">
+        <p class="project__text">Page d’accueil d’un service de repas livrés, écrite à la main en HTML et CSS. <button type="button" class="project__more" aria-haspopup="dialog">Détails et plus</button></p>
+        <div class="project__shots" data-extra="[[&quot;masaveur-4&quot;, &quot;MaSaveur, capture 4&quot;], [&quot;masaveur-5&quot;, &quot;MaSaveur, capture 5&quot;], [&quot;masaveur-6&quot;, &quot;MaSaveur, capture 6&quot;], [&quot;masaveur-7&quot;, &quot;MaSaveur, capture 7&quot;]]">
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : MaSaveur, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/masaveur-1.png" alt="MaSaveur, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : MaSaveur, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/masaveur-2.png" alt="MaSaveur, capture 2" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : MaSaveur, capture 3"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/masaveur-3.png" alt="MaSaveur, capture 3" loading="lazy" decoding="async"></button>
@@ -262,8 +262,8 @@
       <article class="project project--securite" data-cat="securite">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--securite" aria-hidden="true"></span>Supervision et sécurité</li></ul>
         <h3 class="project__title">Hacking éthique : TryHackMe et Hack The Box</h3>
-        <p class="project__text">Exercices pratiques d’auto-apprentissage en environnement de laboratoire : reconnaissance, analyse de vulnérabilités et bonnes pratiques de sécurité.</p>
-        <div class="project__shots">
+        <p class="project__text">Exercices pratiques d’auto-apprentissage en environnement de laboratoire : reconnaissance, analyse de vulnérabilités et bonnes pratiques de sécurité. <button type="button" class="project__more" aria-haspopup="dialog">Détails et plus</button></p>
+        <div class="project__shots" data-extra="[[&quot;thm-2&quot;, &quot;TryHackMe, capture 2&quot;], [&quot;htb-2&quot;, &quot;Hack The Box, capture 2&quot;], [&quot;kali-2&quot;, &quot;Kali Linux, capture 2&quot;], [&quot;thm-3&quot;, &quot;TryHackMe, capture 3&quot;]]">
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : TryHackMe, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/thm-1.png" alt="TryHackMe, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Hack The Box, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/htb-1.png" alt="Hack The Box, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Kali Linux, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/kali-1.png" alt="Kali Linux, capture 1" loading="lazy" decoding="async"></button>
@@ -276,7 +276,10 @@
 
   <section id="parcours" class="section section--alt">
     <div class="wrap">
-      <div class="section__head"><h2 class="section__title section__title--head"><span class="section__icon section__icon--web" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v3a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3"/></svg></span>Parcours et certifications</h2></div>
+      <div class="section__head">
+        <h2 class="section__title section__title--head"><span class="section__icon section__icon--web" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5v3a3 3 0 0 0 3 3h6a3 3 0 0 1 3 3"/></svg></span>Parcours et certifications</h2>
+        <p class="section__lead">Mon parcours de formation et mes certifications. Le bouton « Voir le certificat » ouvre le document officiel.</p>
+      </div>
       <ol class="timeline">
         <li class="timeline__item">
           <h3 class="timeline__title">Bachelor Administrateur Systèmes, Réseaux et Cybersécurité (B3, Bac+3) <span class="badge">En cours</span></h3>
@@ -286,13 +289,30 @@
           <h3 class="timeline__title">Titre Professionnel TSSR <span class="badge">En cours</span></h3>
           <p class="timeline__text">Technicien Supérieur Systèmes et Réseaux, préparation en cours.</p>
         </li>
-        <li class="timeline__item">
+        <li class="timeline__item timeline__item--cert">
+          <h3 class="timeline__title">Introduction to Cybersecurity</h3>
+          <p class="timeline__text">Introduction à la cybersécurité. Cisco Networking Academy, niveau étudiant.</p>
+          <a class="cert-button" href="certificats/cisco-introduction-cybersecurite.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir le certificat : Introduction to Cybersecurity (s’ouvre dans un nouvel onglet)"><svg class="cert-button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span class="cert-button__label">Voir le certificat</span></a>
+        </li>
+        <li class="timeline__item timeline__item--cert">
+          <h3 class="timeline__title">Sécurité des terminaux</h3>
+          <p class="timeline__text">Endpoint Security. Cisco Networking Academy.</p>
+          <a class="cert-button" href="certificats/cisco-securite-terminaux.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir le certificat : Sécurité des terminaux (s’ouvre dans un nouvel onglet)"><svg class="cert-button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span class="cert-button__label">Voir le certificat</span></a>
+        </li>
+        <li class="timeline__item timeline__item--cert">
+          <h3 class="timeline__title">Artificial Intelligence Fundamentals</h3>
+          <p class="timeline__text">Fondamentaux de l’intelligence artificielle. IBM SkillsBuild, novembre 2026.</p>
+          <a class="cert-button" href="certificats/ibm-ai-fundamentals.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir le certificat : Artificial Intelligence Fundamentals (s’ouvre dans un nouvel onglet)"><svg class="cert-button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span class="cert-button__label">Voir le certificat</span></a>
+        </li>
+        <li class="timeline__item timeline__item--cert">
           <h3 class="timeline__title">6 attestations de suivi RGPD</h3>
           <p class="timeline__text">Formation à la protection des données personnelles, délivrée par la CNIL.</p>
+          <button type="button" class="cert-button" data-opens="rgpd-dialog" aria-haspopup="dialog"><svg class="cert-button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span class="cert-button__label">Voir les 6 attestations</span></button>
         </li>
-        <li class="timeline__item">
+        <li class="timeline__item timeline__item--cert">
           <h3 class="timeline__title">Baccalauréat général, spécialités NSI et SES</h3>
           <p class="timeline__text">Lycée Condorcet, Montreuil.</p>
+          <a class="cert-button" href="certificats/baccalaureat.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir le certificat : Baccalauréat général, spécialités NSI et SES (s’ouvre dans un nouvel onglet)"><svg class="cert-button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span class="cert-button__label">Voir le certificat</span></a>
         </li>
       </ol>
     </div>
@@ -344,11 +364,37 @@
   <div class="wrap">© <span id="year">2026</span> Mojtaba Amor. Site statique, sans cookies ni traceurs.</div>
 </footer>
 
+<dialog id="rgpd-dialog" class="gallery gallery--certs" aria-labelledby="rgpd-title">
+  <div class="gallery__head">
+    <h2 id="rgpd-title" class="gallery__title">Attestations de suivi RGPD (CNIL)</h2>
+    <button type="button" class="gallery__close">Fermer</button>
+  </div>
+  <ul class="cert-list">
+    <li><a class="cert-button" href="certificats/attestation-rgpd-1.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir l’attestation RGPD 1 sur 6 (s’ouvre dans un nouvel onglet)"><svg class="cert-button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span class="cert-button__label">Attestation 1 sur 6</span></a></li>
+    <li><a class="cert-button" href="certificats/attestation-rgpd-2.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir l’attestation RGPD 2 sur 6 (s’ouvre dans un nouvel onglet)"><svg class="cert-button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span class="cert-button__label">Attestation 2 sur 6</span></a></li>
+    <li><a class="cert-button" href="certificats/attestation-rgpd-3.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir l’attestation RGPD 3 sur 6 (s’ouvre dans un nouvel onglet)"><svg class="cert-button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span class="cert-button__label">Attestation 3 sur 6</span></a></li>
+    <li><a class="cert-button" href="certificats/attestation-rgpd-4.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir l’attestation RGPD 4 sur 6 (s’ouvre dans un nouvel onglet)"><svg class="cert-button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span class="cert-button__label">Attestation 4 sur 6</span></a></li>
+    <li><a class="cert-button" href="certificats/attestation-rgpd-5.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir l’attestation RGPD 5 sur 6 (s’ouvre dans un nouvel onglet)"><svg class="cert-button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span class="cert-button__label">Attestation 5 sur 6</span></a></li>
+    <li><a class="cert-button" href="certificats/attestation-rgpd-6.pdf" target="_blank" rel="noopener noreferrer" aria-label="Voir l’attestation RGPD 6 sur 6 (s’ouvre dans un nouvel onglet)"><svg class="cert-button__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span class="cert-button__label">Attestation 6 sur 6</span></a></li>
+  </ul>
+</dialog>
+
+<dialog id="gallery" class="gallery" aria-labelledby="gallery-title">
+  <div class="gallery__head">
+    <h2 id="gallery-title" class="gallery__title"></h2>
+    <button type="button" class="gallery__close">Fermer</button>
+  </div>
+  <p class="gallery__empty" hidden>Les captures de ce projet seront ajoutées prochainement.</p>
+  <ul class="gallery__grid"></ul>
+</dialog>
+
 <dialog id="lightbox" class="lightbox" aria-label="Capture agrandie">
   <figure class="lightbox__figure">
     <img class="lightbox__img" alt="">
     <figcaption class="lightbox__caption"></figcaption>
   </figure>
+  <button type="button" class="lightbox__nav lightbox__nav--prev" aria-label="Capture précédente" hidden>‹</button>
+  <button type="button" class="lightbox__nav lightbox__nav--next" aria-label="Capture suivante" hidden>›</button>
   <button type="button" class="lightbox__close">Fermer</button>
 </dialog>
 
