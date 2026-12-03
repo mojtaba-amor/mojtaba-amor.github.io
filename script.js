@@ -158,6 +158,18 @@
     }));
   }
 
+    /* ---------- Bouton « Détails et plus » à la fin du résumé de chaque projet ---------- */
+  function initMoreButtons() {
+    qsa('.project').forEach((project) => {
+      const text = qs('.project__text', project);
+      if (!text || qs('.project__more', project)) return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'project__more';
+      button.textContent = 'Détails et plus';
+      text.append(' ', button);
+    });
+  }
   /* ---------- « Détails et plus » : toutes les captures d’un projet ---------- */
   function initGallery() {
     const dialog = qs('#gallery');
@@ -166,6 +178,7 @@
     const title = qs('.gallery__title', dialog);
     const grid = qs('.gallery__grid', dialog);
     const empty = qs('.gallery__empty', dialog);
+    const details = qs('.gallery__details', dialog);
     const closeButton = qs('.gallery__close', dialog);
     if (!title || !grid || !empty || !closeButton) return;
 
@@ -189,6 +202,12 @@
       ];
 
       title.textContent = heading.textContent;
+        if (details) {
+        details.replaceChildren();
+        const source = qs('.project__details', project);
+        if (source) qsa('p', source).forEach((p) => details.append(p.cloneNode(true)));
+        details.hidden = !source;
+      }
       grid.replaceChildren();
       empty.hidden = items.length > 0;
       items.forEach((item, position) => {
@@ -352,6 +371,7 @@
     initActiveLink();
     initShots();
     initExtraShots().catch(() => {});
+    initMoreButtons();
     initGallery();
     initCertDialogs();
     initFilters();
