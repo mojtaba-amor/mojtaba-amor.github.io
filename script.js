@@ -166,7 +166,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'project__more';
-      button.textContent = 'Détails et plus';
+      button.textContent = '  Détails';
       text.append(' ', button);
     });
   }
