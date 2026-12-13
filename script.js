@@ -110,28 +110,62 @@
     if (cursor && last) last.appendChild(cursor);
   }
 
-  /* ---------- Captures : affichées seulement si l’image existe ---------- */
+   /* ---------- Captures : seules les images qui existent sont affichées ---------- */
+  // Ouvre la fenêtre d’agrandissement (définie dans initLightbox).
+  let openLightbox = () => {};
+
+  // container .project__shots -> [{ src, alt }] : captures 4 à 7, visibles en agrandissant.
+  const extraShots = new WeakMap();
+  // container .project__shots -> nombre de captures principales encore en cours de chargement.
+  const pendingShots = new WeakMap();
+
+  // Met en page les captures d’un projet selon leur nombre (1, 2 ou 3)
+  // et affiche « +N » sur la dernière s’il existe d’autres captures.
+  function layoutShots(container) {
+    const loaded = qsa('.shot.is-loaded', container);
+    container.dataset.count = String(loaded.length);
+    qsa('.shot__more', container).forEach((badge) => badge.remove());
+    const extra = (extraShots.get(container) ?? []).length;
+    const last = loaded[loaded.length - 1];
+    if (extra && last) {
+      const badge = document.createElement('span');
+      badge.className = 'shot__more';
+      badge.setAttribute('aria-hidden', 'true');
+      badge.textContent = `+${extra}`;
+      last.append(badge);
+    }
+    // Tout est chargé et aucune capture n’existe : on masque le bloc.
+    if (!pendingShots.get(container) && !loaded.length) container.hidden = true;
+  }
+
   function initShots() {
-    qsa('.shot').forEach((shot) => {
-      const img = qs('.shot__img', shot);
-      if (!img) return;
-      const onLoad = () => { shot.classList.add('is-loaded'); shot.disabled = false; };
-      const onError = () => img.remove();
-      if (img.complete) {
-        if (img.naturalWidth > 0) onLoad(); else onError();
-      } else {
-        img.addEventListener('load', onLoad, { once: true });
-        img.addEventListener('error', onError, { once: true });
-      }
+    qsa('.project__shots').forEach((container) => {
+      const shots = qsa('.shot', container);
+      pendingShots.set(container, shots.length);
+      const done = (shot, ok) => {
+        if (ok) {
+          shot.classList.add('is-loaded');
+          shot.disabled = false;
+        } else {
+          shot.remove();
+        }
+        pendingShots.set(container, (pendingShots.get(container) ?? 1) - 1);
+        layoutShots(container);
+      };
+      shots.forEach((shot) => {
+        const img = qs('.shot__img', shot);
+        if (!img) { done(shot, false); return; }
+        if (img.complete) {
+          done(shot, img.naturalWidth > 0);
+        } else {
+          img.addEventListener('load', () => done(shot, true), { once: true });
+          img.addEventListener('error', () => done(shot, false), { once: true });
+        }
+      });
     });
   }
 
   /* ---------- Captures supplémentaires (4 à 7) : trouvées seulement si l’image existe ---------- */
-  // Ouvre la fenêtre d’agrandissement (définie dans initLightbox).
-  let openLightbox = () => {};
-
-  // container .project__shots -> [{ src, alt }]
-  const extraShots = new WeakMap();
 
   const probeImage = (url) => new Promise((resolve) => {
     const probe = new Image();
@@ -154,7 +188,8 @@
       })));
       const found = checked.filter((item) => item.ok).map(({ src, alt }) => ({ src, alt }));
       if (!found.length) return;
-      extraShots.set(container, found);
+         extraShots.set(container, found);
+      layoutShots(container);
     }));
   }
 
@@ -326,10 +361,13 @@
       if (!shot) return;
       const container = shot.closest('.project__shots');
       if (!container) return;
-      const own = qsa('.shot.is-loaded', container).map((node) => {
-        const img = qs('.shot__img', node);
-        return { node, src: img.currentSrc || img.src, alt: img.alt };
-      });
+      const own = [
+        ...qsa('.shot.is-loaded', container).map((node) => {
+          const img = qs('.shot__img', node);
+          return { node, src: img.currentSrc || img.src, alt: img.alt };
+        }),
+        ...(extraShots.get(container) ?? []).map((item) => ({ node: null, ...item })),
+      ];
       openLightbox(own, own.findIndex((entry) => entry.node === shot), shot);
     });
 
