@@ -289,17 +289,20 @@ body, h1, h2, h3, p, dl, dd, figure, blockquote, ul, ol { margin: 0; }
 }
 .project__tag { display: inline-flex; align-items: center; }
 
-.project__shots {
-  display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 0.5rem;
-  aspect-ratio: 16 / 9;
-}
+/* Captures : une grande en haut, les suivantes en dessous, deux par ligne.
+   Les images sont affichées en entier (contain), jamais rognées. */
+.project__shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.project__shots[hidden] { display: none; }
 .shot {
   position: relative; padding: 0; overflow: hidden; cursor: default;
+  aspect-ratio: 16 / 10;
   border: 1px dashed var(--line); border-radius: 8px; background: var(--bg);
   color: var(--muted); font: inherit;
 }
-.shot:first-child { grid-row: 1 / span 2; }
-.shot__img { position: absolute; inset: 0; display: block; max-width: 100%; width: 100%; height: 100%; object-fit: cover; }
+.shot:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+/* Deux captures seulement : côte à côte, même taille */
+.project__shots[data-count="2"] .shot:first-child { grid-column: auto; aspect-ratio: 16 / 10; }
+.shot__img { position: absolute; inset: 0; display: block; max-width: 100%; width: 100%; height: 100%; object-fit: contain; }
 .shot__placeholder {
   position: absolute; inset: 0; display: grid; place-items: center;
   padding: 0.4rem; text-align: center; font-size: 0.78rem;
@@ -307,6 +310,12 @@ body, h1, h2, h3, p, dl, dd, figure, blockquote, ul, ol { margin: 0; }
 .shot.is-loaded { border-style: solid; cursor: zoom-in; }
 .shot.is-loaded:hover { border-color: var(--accent); }
 .shot.is-loaded .shot__placeholder { display: none; }
+/* « +N » : d’autres captures sont visibles en agrandissant */
+.shot__more {
+  position: absolute; right: 0.5rem; bottom: 0.5rem;
+  padding: 0.15rem 0.6rem; border-radius: 999px;
+  background: rgb(6 8 20 / 0.8); color: #fff; font-size: 0.82rem; font-weight: 700;
+}
 
 /* Parcours : vraie chronologie */
 .timeline { list-style: none; margin: 2rem 0 0; padding: 0 0 0 1.75rem; border-left: 2px solid var(--line); }
