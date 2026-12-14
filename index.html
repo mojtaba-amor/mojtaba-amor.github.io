@@ -227,7 +227,12 @@
       <article class="project project--securite" data-cat="securite">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--securite" aria-hidden="true"></span>Supervision et sécurité</li></ul>
         <h3 class="project__title">Sécurité avec Wazuh et Nessus</h3>
-        <p class="project__text">Mise en place de Wazuh (SIEM) et analyse de vulnérabilités avec Nessus. </p>
+        <p class="project__text">Déploiement de Wazuh (SIEM) avec deux agents, Windows Server et Ubuntu, et scans de vulnérabilités avec Nessus Essentials.</p>
+        <div class="project__details" hidden>
+        <p>J’ai déployé Wazuh, une solution SIEM open source, afin de centraliser et d’analyser les événements de sécurité des machines du réseau. Le tableau de bord permet de suivre l’état des agents, les systèmes d’exploitation supervisés et les groupes d’agents.</p>
+        <p>J’ai installé l’agent Wazuh (version 4.14.10) sur deux machines : un serveur Windows Server 2022 nommé CL-Win (192.168.10.102) et une machine Ubuntu 22.04 nommée Linux (192.168.10.132), toutes deux rattachées au groupe par défaut.</p>
+        <p>Enfin, j’ai utilisé Nessus Essentials pour lancer des scans de vulnérabilités à la demande sur un poste client Windows (Scan-WIN-CLIENT) et sur une machine Linux, afin d’identifier les failles de sécurité présentes sur ces systèmes.</p>
+        </div>
         <div class="project__shots" data-extra="[[&quot;wazuh-3&quot;, &quot;Wazuh, capture 3&quot;], [&quot;nessus-2&quot;, &quot;Nessus, capture 2&quot;], [&quot;wazuh-4&quot;, &quot;Wazuh, capture 4&quot;], [&quot;nessus-3&quot;, &quot;Nessus, capture 3&quot;]]">
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Wazuh, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/wazuh-1.png" alt="Wazuh, capture 1" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Wazuh, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/wazuh-2.png" alt="Wazuh, capture 2" loading="lazy" decoding="async"></button>
