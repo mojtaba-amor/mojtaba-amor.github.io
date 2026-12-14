@@ -238,19 +238,24 @@
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Wazuh, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/wazuh-2.png" alt="Wazuh, capture 2" loading="lazy" decoding="async"></button>
           <button type="button" class="shot" disabled aria-label="Agrandir la capture : Nessus, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/nessus-1.png" alt="Nessus, capture 1" loading="lazy" decoding="async"></button>
         </div>
-        <ul class="chip-list project__chips" aria-label="Technologies"><li class="chip">Wazuh</li><li class="chip">SIEM</li><li class="chip">Nessus</li></ul>
+               <ul class="chip-list project__chips" aria-label="Technologies"><li class="chip">Wazuh</li><li class="chip">SIEM</li><li class="chip">Nessus</li></ul>
       </article>
       <article class="project project--reseaux" data-cat="reseaux">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--reseaux" aria-hidden="true"></span>Réseaux</li></ul>
         <h3 class="project__title">Architecture réseau sous Cisco Packet Tracer</h3>
-        <p class="project__text">VLAN, routage inter-VLAN, OSPF, STP, ACL, redondance réseau et accès SSH. </p>
-        <div class="project__shots" data-extra="[[&quot;packet-tracer-4&quot;, &quot;Packet Tracer, capture 4&quot;], [&quot;packet-tracer-5&quot;, &quot;Packet Tracer, capture 5&quot;], [&quot;packet-tracer-6&quot;, &quot;Packet Tracer, capture 6&quot;], [&quot;packet-tracer-7&quot;, &quot;Packet Tracer, capture 7&quot;]]">
-          <button type="button" class="shot" disabled aria-label="Agrandir la capture : Packet Tracer, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/packet-tracer-1.png" alt="Packet Tracer, capture 1" loading="lazy" decoding="async"></button>
-          <button type="button" class="shot" disabled aria-label="Agrandir la capture : Packet Tracer, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/packet-tracer-2.png" alt="Packet Tracer, capture 2" loading="lazy" decoding="async"></button>
-          
+        <p class="project__text">Deux topologies : un réseau segmenté en cinq VLAN avec OSPF sur deux zones, et une interconnexion de six routeurs sur treize réseaux.</p>
+        <div class="project__details" hidden>
+        <p>J’ai conçu un réseau segmenté en cinq VLAN avec un plan d’adressage à masques variables (VLSM) : VLAN 12 en 172.16.10.0/24, VLAN 11 en 172.16.11.0/26, VLAN 10 en 172.16.11.64/26, VLAN 14 en 172.16.11.128/27 et VLAN 15 en 172.16.11.160/29. Pour chaque VLAN, j’ai défini le réseau, la plage d’adresses des hôtes, l’adresse de broadcast et la passerelle.</p>
+        <p>Les trois switchs 2960 (S1, S2 et S3) sont reliés entre eux par des liens doublés pour la redondance, et desservent sept postes, dont un serveur (SRV PRA). Le switch S1 est relié au routeur R2, administré depuis un ordinateur portable par câble console. Les routeurs 2911 sont répartis sur deux zones OSPF : l’aire 0 et l’aire 1.</p>
+        <p>Dans une seconde topologie, j’ai interconnecté six routeurs 2911 par des liaisons série, sur treize réseaux en 192.168.x.0/24. Chaque routeur dessert un réseau local avec un switch 2960 et trois postes, soit 18 PC au total.</p>
         </div>
-        <ul class="chip-list project__chips" aria-label="Technologies"><li class="chip">VLAN</li><li class="chip">OSPF</li><li class="chip">STP</li><li class="chip">ACL</li><li class="chip">SSH</li></ul>
-         </article>
+        <div class="project__shots" data-extra="[[&quot;packet-tracer-4&quot;, &quot;Packet Tracer, capture 4&quot;], [&quot;packet-tracer-5&quot;, &quot;Packet Tracer, capture 5&quot;], [&quot;packet-tracer-6&quot;, &quot;Packet Tracer, capture 6&quot;], [&quot;packet-tracer-7&quot;, &quot;Packet Tracer, capture 7&quot;]]">
+          <button type="button" class="shot" disabled aria-label="Agrandir la capture : Packet Tracer, cinq VLAN et OSPF sur deux zones"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/packet-tracer-1.png" alt="Packet Tracer, cinq VLAN et OSPF sur deux zones" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" disabled aria-label="Agrandir la capture : Packet Tracer, six routeurs reliés sur treize réseaux"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/packet-tracer-2.png" alt="Packet Tracer, six routeurs reliés sur treize réseaux" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" disabled aria-label="Agrandir la capture : Packet Tracer, capture 3"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/packet-tracer-3.png" alt="Packet Tracer, capture 3" loading="lazy" decoding="async"></button>
+        </div>
+        <ul class="chip-list project__chips" aria-label="Technologies"><li class="chip">VLAN</li><li class="chip">VLSM</li><li class="chip">OSPF</li><li class="chip">Redondance</li><li class="chip">Liaisons série</li></ul>
+      </article>
       <article class="project project--web" data-cat="web">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--web" aria-hidden="true"></span>Web</li></ul>
         <h3 class="project__title">Site web WordPress</h3>
