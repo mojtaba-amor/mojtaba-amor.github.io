@@ -259,16 +259,22 @@
         </div>
         <ul class="chip-list project__chips" aria-label="Technologies"><li class="chip">VLAN</li><li class="chip">Trunk</li><li class="chip">VLSM</li><li class="chip">OSPF</li><li class="chip">Redondance</li><li class="chip">Liaisons série</li></ul>
       </article>
-      <article class="project project--web" data-cat="web">
-        <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--web" aria-hidden="true"></span>Web</li></ul>
-        <h3 class="project__title">EN COURS !!!!!</h3>
-        <p class="project__text">Création d’un site avec WordPress et Elementor, avec des ajustements en HTML et CSS.</p>
-        <div class="project__shots" data-extra="[[&quot;wordpress-4&quot;, &quot;WordPress, capture 4&quot;], [&quot;wordpress-5&quot;, &quot;WordPress, capture 5&quot;], [&quot;wordpress-6&quot;, &quot;WordPress, capture 6&quot;], [&quot;wordpress-7&quot;, &quot;WordPress, capture 7&quot;]]">
-          <button type="button" class="shot" disabled aria-label="Agrandir la capture : WordPress, capture 1"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/wordpress-1.png" alt="WordPress, capture 1" loading="lazy" decoding="async"></button>
-          <button type="button" class="shot" disabled aria-label="Agrandir la capture : WordPress, capture 2"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/wordpress-2.png" alt="WordPress, capture 2" loading="lazy" decoding="async"></button>
-          <button type="button" class="shot" disabled aria-label="Agrandir la capture : WordPress, capture 3"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/wordpress-3.png" alt="WordPress, capture 3" loading="lazy" decoding="async"></button>
+         <article class="project project--securite" data-cat="securite">
+        <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--securite" aria-hidden="true"></span>Supervision et sécurité</li></ul>
+        <h3 class="project__title">SIEM et EDR avec Elastic Security</h3>
+        <p class="project__text">Collecte des journaux de deux machines, six règles de détection, enquête sur une intrusion simulée et isolement d’un poste avec l’EDR Elastic Defend.</p>
+        <div class="project__details" hidden>
+        <p>J’ai mis en place la console Elastic Security et installé l’Elastic Agent, via Fleet, sur deux machines : un serveur Ubuntu 24.04 et un poste Windows 11. Après avoir simulé un brute force en SSH et sur Windows, j’ai retrouvé dans Discover les échecs d’authentification des deux machines dans une seule recherche (32 événements).</p>
+        <p>J’ai ensuite écrit six règles de détection : échec de connexion Windows, brute force (au moins 5 échecs sur une même machine), création d’un compte sous Linux, ajout d’un compte aux administrateurs Windows (MITRE ATT&amp;CK T1136), effacement du journal de sécurité et installation d’un nouveau service. J’ai testé chaque règle en rejouant l’attaque, puis réglé la règle de brute force pour réduire les faux positifs.</p>
+        <p>Dans le rôle d’un analyste SOC de niveau 1, j’ai enquêté sur une intrusion simulée à partir des seules alertes du SIEM : reconstitution de la chronologie, repérage des actions que les règles n’avaient pas vues, puis rédaction d’une fiche d’alerte.</p>
+        <p>Enfin, j’ai déployé l’EDR Elastic Defend sur le poste Windows. Le fichier de test EICAR a été bloqué et remonté dans la console (alerte « Malware Prevention Alert », processus msedge.exe lancé par explorer.exe). J’ai alors isolé le poste à distance (ping vers 8.8.8.8 en échec), puis relâché l’hôte pour lui rendre son accès au réseau.</p>
         </div>
-        <ul class="chip-list project__chips" aria-label="Technologies"><li class="chip">WordPress</li><li class="chip">Elementor</li><li class="chip">HTML</li><li class="chip">CSS</li></ul>
+        <div class="project__shots" data-extra="[[&quot;elastic-3&quot;, &quot;Elastic, échecs d’authentification dans Discover&quot;], [&quot;edr-2&quot;, &quot;Elastic Defend, poste isolé&quot;], [&quot;edr-3&quot;, &quot;Ping en échec depuis le poste isolé&quot;], [&quot;edr-4&quot;, &quot;Elastic Defend, capture 4&quot;]]">
+          <button type="button" class="shot" disabled aria-label="Agrandir la capture : Elastic, les six règles de détection"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/elastic-1.png" alt="Elastic, les six règles de détection" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" disabled aria-label="Agrandir la capture : Elastic, vue d’ensemble des alertes"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/elastic-2.png" alt="Elastic, vue d’ensemble des alertes" loading="lazy" decoding="async"></button>
+          <button type="button" class="shot" disabled aria-label="Agrandir la capture : Elastic Defend, alerte malware EICAR"><span class="shot__placeholder">Capture à venir</span><img class="shot__img" src="images/edr-1.png" alt="Elastic Defend, alerte malware EICAR" loading="lazy" decoding="async"></button>
+        </div>
+        <ul class="chip-list project__chips" aria-label="Technologies"><li class="chip">Elastic Security</li><li class="chip">SIEM</li><li class="chip">EDR</li><li class="chip">MITRE ATT&amp;CK</li></ul>
       </article>
             <article class="project project--web" data-cat="web">
         <ul class="project__tags" aria-label="Catégories"><li class="project__tag"><span class="dot dot--web" aria-hidden="true"></span>Web</li></ul>
